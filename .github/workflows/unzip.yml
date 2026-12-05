@@ -1,12 +1,25 @@
-name: Unzip Project
+name: Unzip and Upload to Repo
+
 on: [push, workflow_dispatch]
+
 jobs:
-  unzip:
+  unzip-and-commit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Unzip and display
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Unzip Project File
         run: |
           unzip -o "ETAA_Stage1_Foundation.zip"
-          echo "--- الملفات المفكوكة ---"
-          ls -la
+          rm "ETAA_Stage1_Foundation.zip"
+
+      - name: Commit and Push Extracted Files
+        run: |
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "actions@github.com"
+          git add .
+          git commit -m "Auto-extracted project files from ZIP"
+          git push
