@@ -1,0 +1,12 @@
+name: Unzip Project
+on: [push, workflow_dispatch]
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and display
+        run: |
+          unzip -o "ETAA_Stage1_Foundation.zip"
+          echo "--- الملفات المفكوكة ---"
+          ls -la
