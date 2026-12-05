@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "ETAA Stage 1",
+    "slug": "etaa-stage1-foundation",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.sameerdd.etaa.stage1",
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "allowBackup": false
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "ETAA needs camera access to show the live rear-camera preview."
+      }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ]
+    ]
+  }
+}
